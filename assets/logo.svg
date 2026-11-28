@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient></defs>
+<g transform="translate(0 0)"><defs><radialGradient id="pgL" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff0b8"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#c24a14"/></radialGradient>
+<linearGradient id="rgL" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#5cc8ff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient>
+<radialGradient id="mgL" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#2f7fd6"/></radialGradient>
+<filter id="blL"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<ellipse cx="100" cy="190" rx="56" ry="8" fill="#000" opacity=".3" filter="url(#blL)"/>
+<ellipse cx="100" cy="104" rx="92" ry="26" fill="none" stroke="url(#rgL)" stroke-width="15" transform="rotate(-20 100 104)"/>
+<circle cx="100" cy="100" r="60" fill="url(#pgL)" stroke="#2b2552" stroke-width="5"/>
+<path d="M48 78q52 16 104 0M44 126q56 18 112 0" stroke="#d9702a" stroke-width="7" fill="none" opacity=".45"/>
+<path d="M8 104A92 26 0 0 0 192 104" fill="none" stroke="url(#rgL)" stroke-width="15" transform="rotate(-20 100 104)"/>
+<path d="M8 104A92 26 0 0 0 192 104" fill="none" stroke="#2b2552" stroke-width="2" opacity=".35" transform="rotate(-20 100 104) translate(0 7)"/>
+<circle cx="82" cy="96" r="9" fill="#fff" stroke="#2b2552" stroke-width="2"/><circle cx="118" cy="96" r="9" fill="#fff" stroke="#2b2552" stroke-width="2"/><circle cx="84" cy="98" r="4.5" fill="#2b2552"/><circle cx="120" cy="98" r="4.5" fill="#2b2552"/>
+<path d="M84 118Q100 136 116 118" stroke="#2b2552" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="68" cy="114" r="6" fill="#ff8fa3" opacity=".7"/><circle cx="132" cy="114" r="6" fill="#ff8fa3" opacity=".7"/>
+<ellipse cx="76" cy="66" rx="18" ry="9" fill="#fff" opacity=".55" transform="rotate(-30 76 66)"/>
+<circle cx="168" cy="38" r="13" fill="url(#mgL)" stroke="#2b2552" stroke-width="3.5"/><ellipse cx="163" cy="33" rx="4" ry="2.5" fill="#fff" opacity=".7"/>
+<path d="M30 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffd23f" stroke="#2b2552" stroke-width="2" stroke-linejoin="round"/></g>
+<g font-family="Fredoka,'Baloo 2','Arial Rounded MT Bold','Trebuchet MS',sans-serif" font-weight="700" font-size="96" stroke="#2b2552" stroke-width="7" stroke-linejoin="round" paint-order="stroke"><text x="207.2" y="129.2" fill="#3b1f8a">Planet Pals</text><text x="206.4" y="128.4" fill="#3b1f8a">Planet Pals</text><text x="205.6" y="127.6" fill="#3b1f8a">Planet Pals</text><text x="204.8" y="126.8" fill="#3b1f8a">Planet Pals</text><text x="204.0" y="126.0" fill="#3b1f8a">Planet Pals</text><text x="203.2" y="125.2" fill="#3b1f8a">Planet Pals</text><text x="202.4" y="124.4" fill="#3b1f8a">Planet Pals</text><text x="201.6" y="123.6" fill="#3b1f8a">Planet Pals</text><text x="200.8" y="122.8" fill="#5b2fb0">Planet Pals</text><text x="200.0" y="122.0" fill="#5b2fb0">Planet Pals</text><text x="199.2" y="121.2" fill="#5b2fb0">Planet Pals</text><text x="198.4" y="120.4" fill="#5b2fb0">Planet Pals</text><text x="197.6" y="119.6" fill="#5b2fb0">Planet Pals</text><text x="196.8" y="118.8" fill="#5b2fb0">Planet Pals</text><text x="196" y="118" fill="url(#tg)">Planet Pals</text></g>
+<text x="200" y="168" font-family="Fredoka,'Baloo 2','Arial Rounded MT Bold','Trebuchet MS',sans-serif" font-weight="700" font-size="30" fill="#cfc9f5" letter-spacing="3">SPACE SCHOOL FOR KIDS</text></svg>

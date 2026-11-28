@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Planet Pals: a friendly solar system classroom for children, with cartoon planets, videos, podcasts and a guided space lab." />
+  <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml" />
+  <title>Planet Pals &mdash; Fly Through the Solar System!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/kids.css" />
+</head>
+<body class="antialiased selection:bg-yellow-200 selection:text-slate-900">
+
+  <!-- WebGL Background Layer -->
+  <canvas id="webgl-bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cursor Emoji Feedback for Children & Learners -->
+  <div id="rocket" aria-hidden="true"><img id="rocket-img" src="assets/icons/rocket.svg" alt="" /></div>
+  <div id="progress" aria-hidden="true"></div>
+  <div id="intro" aria-hidden="true"><div><img src="assets/logo-mark.svg" alt="" /><p class="wm fun">Planet Pals</p></div></div>
+  <button id="totop" type="button" aria-label="Back to top" data-cursor-emoji="&#128640;"><img src="assets/icons/rocket.svg" alt="" /></button>
+  <img class="deco" style="left:-50px;top:30vh;width:150px" src="assets/planets/saturn.svg" alt="" /><img class="deco" style="right:-40px;top:60vh;width:120px" src="assets/planets/neptune.svg" alt="" /><img class="deco" style="left:-30px;top:90vh;width:100px" src="assets/planets/mars.svg" alt="" />
+
+  <div class="app-foreground min-h-screen flex flex-col">
+
+    <!-- Simple & Neat Rolex-Inspired Header -->
+    <header class="rolex-header sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+        <a href="#sky" data-cursor-emoji="&#128640;" class="rolex-brand fun text-xl font-bold"><span class="logo "><img src="assets/logo-mark.svg" alt="" /><span class="wm fun">Planet Pals</span></span></a>
+
+        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-5 sm:gap-8 text-xs sm:text-sm font-medium tracking-wide text-slate-700">
+          <a href="#meet" data-cursor-emoji="&#129680;" class="rolex-nav-link py-1 transition">Meet the Planets</a>
+          <a href="#about-mission-vision" data-cursor-emoji="&#127776;" class="rolex-nav-link py-1 transition">About</a>
+          <a href="#video-studio" data-cursor-emoji="&#127909;" class="rolex-nav-link py-1 transition">Videos</a>
+          <a href="#audio-archive" data-cursor-emoji="&#127911;" class="rolex-nav-link py-1 transition">Podcasts</a>
+          <a href="#solar-lab" data-cursor-emoji="&#129680;" class="rolex-nav-link py-1 transition">Interactive Lab</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 space-y-14">
+
+      <!-- Rolex-Style Background Video Carousel with Centered Thought (No "Space & Astronomy Carousel" label) -->
+      <section id="sky" aria-label="Cartoon solar system">
+        <div class="txt">
+          <span class="logo big"><img src="assets/logo-mark.svg" alt="" /><span class="wm fun">Planet Pals<small>Space School for Kids</small></span></span>
+          <h1 class="fun shiny">Let&rsquo;s Fly Through the Solar System!</h1>
+          <p>Meet the Sun and all 8 planets. Tap a planet to hear it say hello.</p>
+          <button id="start-lesson" class="big-btn" data-cursor-emoji="&#128640;">Start the lesson</button>
+          <button id="mute" class="fun mutebtn"><img src="assets/icons/speaker.svg" alt="" />Sound on</button>
+        </div>
+      </section>
+
+      <section id="plan" aria-label="Today's class" class="space-y-4">
+        <h2 class="fun text-3xl sm:text-4xl font-bold">Today&rsquo;s class in 4 steps</h2>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <a class="plan" href="#meet" style="--c:#ffd23f" data-cursor-emoji="&#127775;"><img src="assets/planets/sun.svg" alt="" /><b class="fun">Meet</b><span>Say hello to the Sun and 8 planets</span></a>
+          <a class="plan" href="#video-studio" style="--c:#ff6b6b" data-cursor-emoji="&#127909;"><img src="assets/icons/camera.svg" alt="" /><b class="fun">Watch</b><span>Real space videos from NASA</span></a>
+          <a class="plan" href="#solar-lab" style="--c:#4ee1b6" data-cursor-emoji="&#129680;"><img src="assets/icons/planet.svg" alt="" /><b class="fun">Explore</b><span>Fly around in the 3D lab with Pippa</span></a>
+          <a class="plan" href="#quiz" style="--c:#5cc8ff" data-cursor-emoji="&#128218;"><img src="assets/icons/check.svg" alt="" /><b class="fun">Quiz</b><span>Show what you learned</span></a>
+        </div>
+      </section>
+
+      <section id="meet" class="space-y-4">
+        <h2 class="fun text-3xl sm:text-4xl font-bold">Meet the Planets</h2>
+        <p style="color:#e6e0ff;font-size:1.15rem">Teacher tip: press <strong>Start the lesson</strong>, then <strong>Next</strong> to travel from the Sun to Neptune.</p>
+        <div id="planets"></div>
+      </section>
+
+      
+      <section id="stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="stat" style="--c:#ffd23f"><b class="fun" data-n="8">0</b><span>planets circle our Sun</span></div>
+        <div class="stat" style="--c:#ff6b6b"><b class="fun" data-n="1">0</b><span>star in our solar system</span></div>
+        <div class="stat" style="--c:#4ee1b6"><b class="fun" data-n="150">0</b><span>million km from Earth to the Sun</span></div>
+        <div class="stat" style="--c:#5cc8ff"><b class="fun" data-n="4.6" data-d="1">0</b><span>billion years old</span></div>
+      </section>
+      <div class="marquee" aria-label="Fun space facts"><div id="marquee-in"></div></div>
+      <section id="quiz" class="hub-card p-6 md:p-8 space-y-4">
+        <h2 class="fun text-3xl font-bold">Space Quiz</h2>
+        <p>Show what you learned. Tap the right answer!</p>
+        <div id="quiz-box"></div>
+      </section>
+
+      <!-- Space movies banner -->
+      <section id="hero-carousel" class="hero-carousel">
+        <video
+          id="carousel-bg-video"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="https://images-assets.nasa.gov/image/PIA12348/PIA12348~thumb.jpg">
+          <source id="carousel-video-source" src="" type="video/mp4" />
+        </video>
+
+        <div class="hero-scrim">
+          <div class="flex items-center justify-between gap-3 text-xs text-white/90">
+            <span id="carousel-slide-tag" class="px-3.5 py-1 rounded-full bg-white/15 backdrop-blur border border-white/25 font-medium">
+              Slide 01 &bull; Deep Space
+            </span>
+          </div>
+
+          <!-- Centered Thought Animated with Motion -->
+          <div id="motion-thought-wrap" class="hero-thought-box space-y-3 my-6">
+            <p id="carousel-thought" class="text-xl sm:text-3xl md:text-4xl font-semibold tracking-tight leading-snug text-white drop-shadow">
+              &ldquo;Every star we observe is a reminder of how vast curiosity can be.&rdquo;
+            </p>
+            <p id="carousel-subthought" class="text-xs sm:text-sm text-amber-100 max-w-xl mx-auto">
+              A friendly space classroom where young explorers and curious learners discover planets, stars, and missions together.
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="prevCarouselSlide()"
+                data-cursor-emoji="&#11013;&#65039;"
+                class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold backdrop-blur border border-white/25 transition">
+                &larr; Prev
+              </button>
+              <button
+                type="button"
+                onclick="nextCarouselSlide()"
+                data-cursor-emoji="&#10145;&#65039;"
+                class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold backdrop-blur border border-white/25 transition">
+                Next &rarr;
+              </button>
+            </div>
+
+            <div id="carousel-dots" class="flex items-center gap-2">
+              <!-- Populated by js/app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About, Mission & Vision: Alternating Side-by-Side Sections (Not Cards) -->
+      <section id="about-mission-vision" class="space-y-8">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">Our Story &amp; Purpose</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">About, Mission &amp; Vision</h2>
+        </div>
+
+        <!-- Row 1: Media Left, About Right -->
+        <div class="showcase-block grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <img
+              src="https://images-assets.nasa.gov/image/PIA12348/PIA12348~thumb.jpg"
+              alt="Colorful nebula in deep space"
+              class="showcase-media" />
+          </div>
+          <div class="space-y-3">
+            <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-800">
+              About Us
+            </span>
+            <h3 class="text-2xl font-bold text-slate-900">Built for Curious Minds &amp; Young Space Explorers</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Planet Pals is a welcoming teaching website designed so children, students, and lifelong learners can understand space through real mission footage, clear audio stories, interactive planet views, and a friendly doll guide that answers questions in simple words.
+            </p>
+          </div>
+        </div>
+
+        <!-- Row 2: Mission Left, Media Right (Alternating Side) -->
+        <div class="showcase-block grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div class="order-2 lg:order-1 space-y-3">
+            <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-900">
+              Our Mission
+            </span>
+            <h3 class="text-2xl font-bold text-slate-900">Turn Big Space Wonders into Simple Discovery</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Our mission is to make astronomy joyful and easy to follow—helping learners see all eight planets, listen to space episodes by topic and date, and clear up doubts right away without feeling overwhelmed.
+            </p>
+          </div>
+          <div class="order-1 lg:order-2">
+            <img
+              src="https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001435/GSFC_20171208_Archive_e001435~thumb.jpg"
+              alt="Deep space telescope view"
+              class="showcase-media" />
+          </div>
+        </div>
+
+        <!-- Row 3: Media Left, Vision Right -->
+        <div class="showcase-block grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <img
+              src="https://images-assets.nasa.gov/image/PIA04921/PIA04921~thumb.jpg"
+              alt="Planetary observation in space"
+              class="showcase-media" />
+          </div>
+          <div class="space-y-3">
+            <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-sky-100 text-sky-900">
+              Our Vision
+            </span>
+            <h3 class="text-2xl font-bold text-slate-900">Spark Lifelong Wonder Across Every Generation</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Our vision is a bright, playful digital observatory where every child who looks up at the night sky feels encouraged to ask &ldquo;why?&rdquo; and grow into a confident explorer of science and space.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Video Studio & Playlist -->
+      <section id="video-studio" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <article class="lg:col-span-2 hub-card p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 text-xs font-semibold bg-indigo-50 text-indigo-800 rounded-full">
+              NASA Visual Archive &bull; HD MP4
+            </span>
+            <span id="video-counter" class="text-xs font-semibold text-slate-500">
+              0 modules loaded
+            </span>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-slate-950 aspect-video">
+            <video id="main-video" controls poster="" class="w-full h-full object-cover">
+              <source id="video-source" src="" type="video/mp4" />
+              Your browser does not support the HTML5 video element.
+            </video>
+          </div>
+
+          <div class="space-y-1.5 pt-1">
+            <h2 id="video-title" class="text-2xl font-bold text-slate-900">
+              Loading NASA Space Videos&hellip;
+            </h2>
+            <p id="video-desc" class="text-sm text-slate-600 leading-relaxed">
+              Fetching space observation and mission footage from NASA&apos;s public archive.
+            </p>
+          </div>
+        </article>
+
+        <aside class="hub-card p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900">Observatory Modules</h3>
+              <p class="text-xs text-slate-500">Select a space video module to play &rarr;</p>
+            </div>
+            <div id="lesson-list" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <button
+            id="load-more-videos-btn"
+            type="button"
+            onclick="loadMoreNasaVideos()"
+            data-cursor-emoji="&#127775;"
+            class="w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-semibold border border-indigo-200/80 transition">
+            + Load More Space Videos
+          </button>
+        </aside>
+      </section>
+
+      <!-- 2. Filter-Only Podcast Section -->
+      <section id="audio-archive" class="hub-card p-6 md:p-7 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Space Podcasts &amp; Audio Briefings</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Filter by topic or release date up to Nov 27, 2026 &bull;
+              <span id="podcast-count" class="font-semibold text-indigo-700">0 episodes</span>
+            </p>
+          </div>
+          <button
+            id="toggle-all-podcasts-btn"
+            type="button"
+            onclick="togglePodcastLimit()"
+            class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 transition">
+            Show All Episodes
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#f5f8ff] p-4 rounded-2xl border border-indigo-100">
+          <div>
+            <label for="podcast-topic" class="block text-xs font-semibold text-slate-700 mb-1">Filter by Topic</label>
+            <select
+              id="podcast-topic"
+              class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-white border border-slate-200 focus:outline-none focus:border-indigo-500">
+              <option value="all">All Topics</option>
+              <option value="Deep Space">Deep Space &amp; Stars</option>
+              <option value="Missions">Space Missions</option>
+              <option value="Telemetry">Telemetry &amp; Science</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="podcast-date-filter" class="block text-xs font-semibold text-slate-700 mb-1">Filter by Date (Up to Nov 27, 2026)</label>
+            <select
+              id="podcast-date-filter"
+              class="w-full px-3.5 py-2.5 text-sm rounded-xl bg-white border border-slate-200 focus:outline-none focus:border-indigo-500">
+              <option value="2026-11-27">All Up to Nov 27, 2026 (Newest First)</option>
+              <option value="2026-11-01">Nov 1 &ndash; Nov 27, 2026</option>
+              <option value="2026-07-01">Jul 1 &ndash; Nov 27, 2026</option>
+              <option value="oldest">Oldest First</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="podcast-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 3. Interactive Space Lab with Above & Below Guidance + All Planets View -->
+      <section id="solar-lab" class="hub-card p-6 md:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="fun text-3xl font-bold">Interactive Space Lab</h2>
+            <p class="text-sm" style="margin-top:.3rem">Need help? Pippa will guide you one step at a time, with her voice.</p>
+            <button id="tour-start" class="big-btn" style="margin-top:.7rem;font-size:1.1rem"><img src="assets/pippa.svg" alt="" class="bi" style="width:26px;height:30px" />Start guided tour</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="switchIframe('https://eyes.nasa.gov/apps/solar-system/#/planets', 'All 8 Planets View', 'https://eyes.nasa.gov/apps/solar-system/#/planets', false)"
+              data-cursor-emoji="&#129680;"
+              class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-indigo-50 text-indigo-800 hover:bg-indigo-100 transition">
+              All 8 Planets
+            </button>
+            <button
+              type="button"
+              onclick="switchIframe('https://eyes.nasa.gov/apps/solar-system/#/sc_voyager_1', 'Voyager 1 Trajectory', 'https://eyes.nasa.gov/apps/solar-system/#/sc_voyager_1', false)"
+              data-cursor-emoji="&#128752;"
+              class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 transition">
+              Voyager 1
+            </button>
+            <button
+              type="button"
+              onclick="switchIframe('https://eyes.nasa.gov/apps/exo/', 'Exoplanets 3D Explorer', 'https://eyes.nasa.gov/apps/exo/', false)"
+              data-cursor-emoji="&#127757;"
+              class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 transition">
+              Exoplanets 3D
+            </button>
+            <button
+              type="button"
+              onclick="triggerWikiPop('https://en.wikipedia.org/wiki/Planet', 'Wikipedia: Planet')"
+              data-cursor-emoji="&#128218;"
+              class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-amber-50 text-amber-900 hover:bg-amber-100 transition">
+              Wikipedia Notice
+            </button>
+          </div>
+        </div>
+
+        <!-- Above Lab Guidance: What Is This? -->
+        <div class="guide-panel p-4 sm:p-5 space-y-1">
+          <h3 class="text-sm font-bold text-slate-900">What Is This Interactive Space Lab?</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            This interactive space lab shows <strong>all eight planets</strong> in our solar system (Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune) along with spacecraft journeys and exoplanets so kids and learners can see how space worlds look and move.
+          </p>
+        </div>
+
+        <div class="iframe-container">
+          <iframe
+            id="resource-frame"
+            src="https://eyes.nasa.gov/apps/solar-system/#/planets"
+            title="NASA All 8 Planets Interactive Lab"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+
+          <!-- Pop Notification: Show (goes to Wikipedia) or Close (dismisses pop first) -->
+          <div
+            id="wiki-pop-notification"
+            role="dialog"
+            aria-live="polite"
+            class="hidden absolute inset-0 z-20 bg-slate-950/45 backdrop-blur-[2px] flex items-center justify-center p-4">
+            <div class="wiki-pop-card max-w-md w-full p-6 space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <span class="px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide rounded-full bg-indigo-100 text-indigo-800">
+                  Wikipedia Reference
+                </span>
+                <button
+                  type="button"
+                  onclick="closeWikiPop()"
+                  aria-label="Close notification"
+                  class="text-xs font-semibold px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition">
+                  Close &times;
+                </button>
+              </div>
+
+              <div class="space-y-1.5">
+                <h3 class="text-lg font-bold text-slate-900">
+                  Open <span id="pop-target-label" class="text-indigo-700">Wikipedia</span>?
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Click <strong>Show</strong> to open Wikipedia directly in a new tab, or click <strong>Close</strong> first to view the embedded space lab.
+                </p>
+              </div>
+
+              <div class="flex items-center justify-end gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onclick="closeWikiPop()"
+                  class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                  Close
+                </button>
+                <a
+                  id="pop-show-link"
+                  href="https://en.wikipedia.org/wiki/Planet"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-4 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold shadow-sm transition">
+                  Show &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="missions" class="space-y-3">
+          <h3 class="fun text-2xl font-bold">Your lab missions</h3>
+          <p class="text-sm">Finish all 4 missions to earn your Space Explorer badge. Tap a mission and Pippa will show you how.</p>
+          <div class="mgrid">
+            <button type="button" class="mission" data-m="0" data-step="1"><img src="assets/icons/planet.svg" alt="" /><b class="fun">Spot 8 planets</b><span>Open the All 8 Planets view</span></button>
+            <button type="button" class="mission" data-m="1" data-step="2"><img src="assets/icons/earth.svg" alt="" /><b class="fun">Turn and zoom</b><span>Drag to spin, scroll to zoom</span></button>
+            <button type="button" class="mission" data-m="2" data-step="5"><img src="assets/icons/satellite.svg" alt="" /><b class="fun">Follow Voyager</b><span>Travel with a space robot</span></button>
+            <button type="button" class="mission" data-m="3" data-step="6"><img src="assets/icons/star.svg" alt="" /><b class="fun">Visit far worlds</b><span>See planets of other stars</span></button>
+          </div>
+          <p id="badge" hidden class="fun">Hooray! You are a Space Explorer!</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div><h3><span class="logo foot"><img src="assets/logo-mark.svg" alt="" /><span class="wm fun">Planet Pals<small>Space School for Kids</small></span></span></h3><p>A friendly space classroom for children, teachers and curious families.</p></div>
+        <div><h4 class="fun">Explore</h4><a href="#meet">Meet the planets</a><a href="#quiz">Space quiz</a><a href="#video-studio">Videos</a><a href="#audio-archive">Podcasts</a><a href="#solar-lab">Interactive lab</a></div>
+        <div><h4 class="fun">For teachers</h4><p>Press Start the lesson to walk through the solar system, or Start guided tour in the lab. Videos and images come from NASA.</p></div>
+      </div>
+      <p class="copy">Made for little explorers. Keep looking up.</p>
+    </footer>
+
+  </div>
+
+  <div id="lesson" role="dialog" aria-live="polite" hidden>
+    <small id="lesson-step" style="color:#6a63a0;font-weight:800"></small>
+    <h3 id="lesson-title" class="fun"></h3>
+    <p id="lesson-text" style="font-size:1.15rem;line-height:1.5"></p>
+    <div class="row"><button id="lesson-prev">&larr; Back</button><button id="lesson-next">Next &rarr;</button><button id="lesson-say"><img src="assets/icons/speaker.svg" alt="" class="bi" />Read to me</button><button id="lesson-close" aria-label="Close">Close</button></div>
+  </div>
+
+  <button id="guide-fab" type="button" hidden aria-label="Open Pippa, the lab guide"><img src="assets/pippa.svg" alt="" /><span class="fun">Lab guide</span></button>
+  <aside id="guide-panel" hidden aria-live="polite" aria-label="Pippa lab guide">
+    <div class="g-head"><img src="assets/pippa.svg" alt="" /><div><b class="fun">Pippa, your lab guide</b><small id="g-count"></small></div><button id="g-close" type="button">Close</button></div>
+    <div id="g-dots"></div>
+    <h3 id="g-title" class="fun"></h3>
+    <p id="g-text"></p>
+    <div class="g-row"><button id="g-prev" type="button">Back</button><button id="g-next" type="button">Next</button><button id="g-say" type="button"><img src="assets/icons/speaker.svg" alt="" class="bi" />Say again</button></div>
+    <label class="g-auto"><input id="g-auto" type="checkbox" /> Play all steps by myself</label>
+    <form id="g-form"><input id="g-q" type="text" placeholder="Ask about the lab (zoom, spin, Voyager)" aria-label="Ask about the lab" /><button type="submit">Ask</button></form>
+    <p id="g-ans"></p>
+  </aside>
+
+  <!-- Load Motion (Framer Motion ESM) + App Script -->
+  <script type="module">
+    import { animate } from 'https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm';
+    window.animateThought = function () {
+      const el = document.getElementById('motion-thought-wrap');
+      if (!el) return;
+      animate(
+        el,
+        { opacity: [0, 1], y: [14, 0] },
+        { duration: 0.65, easing: [0.22, 1, 0.36, 1] }
+      );
+    };
+    window.animateThought();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/kids.js"></script>
+</body>
+</html>

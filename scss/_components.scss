@@ -1,0 +1,215 @@
+@use 'variables' as *;
+
+@keyframes popToastIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dollBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+#webgl-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.app-foreground {
+  position: relative;
+  z-index: 1;
+}
+
+.hub-card {
+  position: relative;
+  background: rgba(255, 253, 249, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid $border-soft;
+  border-radius: $radius-card;
+  box-shadow: $shadow-soft;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    border-color: rgba(67, 56, 202, 0.25);
+    box-shadow: 0 22px 42px -14px rgba(67, 56, 202, 0.14);
+  }
+}
+
+/* Rolex-Inspired Clean Header */
+.rolex-header {
+  background: rgba(253, 250, 245, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid $border-soft;
+}
+
+.rolex-nav-link {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1.5px;
+    background: linear-gradient(90deg, $accent-indigo,$accent-sky);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover {
+    color: #0f172a;
+
+    &::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+}
+
+/* Hero Video Carousel (No "Space & Astronomy Carousel" label) */
+.hero-carousel {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1px solid #dbeafe;
+  background: #0f172a;
+  min-height: 440px;
+  box-shadow: 0 22px 48px -16px rgba(15, 23, 42, 0.2);
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.62;
+}
+
+.hero-scrim {
+  position: relative;
+  z-index: 2;
+  min-height: 440px;
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.38) 0%, rgba(15, 23, 42, 0.72) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+}
+
+.hero-thought-box {
+  max-width: 46rem;
+  margin: auto;
+  text-align: center;
+  color: #ffffff;
+}
+
+/* Alternating Feature Showcase Blocks (Not Cards) */
+.showcase-block {
+  background: linear-gradient(135deg, #fffdf9 0%, #f4f8ff 100%);
+  border: 1px solid $border-soft;
+  border-radius: 26px;
+  padding: 1.75rem;
+}
+
+.showcase-media {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.14);
+}
+
+/* Doll-Like AI Doubt Guide & Cursor Emoji Reaction */
+.doll-mascot-btn {
+  animation: dollBob 3s ease-in-out infinite;
+  background: linear-gradient(145deg, #eef2ff 0%, #fef3c7 100%);
+  border: 2px solid #c7d2fe;
+  box-shadow: 0 14px 30px -8px rgba(67, 56, 202, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: scale(1.06);
+    box-shadow: 0 18px 36px -8px rgba(67, 56, 202, 0.35);
+  }
+}
+
+.cursor-emoji-badge {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  font-size: 1.5rem;
+  transform: translate(14px, 14px);
+  transition: transform 0.08s linear;
+  filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.18));
+}
+
+.playlist-btn {
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateX(3px);
+  }
+
+  &.is-active {
+    background: linear-gradient(90deg, #eef2ff 0%, #fef9c3 100%);
+    border-color: $accent-indigo;
+  }
+}
+
+.guide-panel {
+  background: #f5f8ff;
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+}
+
+.iframe-container {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background: #0f172a;
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+.wiki-pop-card {
+  animation: popToastIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  background: rgba(255, 253, 249, 0.98);
+  backdrop-filter: blur(12px);
+  border: 1px solid #c7d2fe;
+  border-radius: 20px;
+  box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.3);
+}
+
+audio {
+  width: 100%;
+  height: 38px;
+  border-radius: 999px;
+}
